@@ -2623,12 +2623,6 @@ Changes in version 0.4.7.7 - 2022-04-27
       addon (https://github.com/mikeperry-tor/vanguards). Closes ticket
       40363; implements proposal 333.
 
-  o Major bugfix (relay, metrics):
-    - On the MetricsPort, the DNS error statistics are not reported by
-      record type ("record=...") anymore due to a libevent bug
-      (https://github.com/libevent/libevent/issues/1219). Fixes bug
-      40490; bugfix on 0.4.7.1-alpha.
-
   o Major bugfixes (bridges):
     - Make Tor work reliably again when you have multiple bridges
       configured and one or more of them are unreachable. The problem
@@ -2647,11 +2641,6 @@ Changes in version 0.4.7.7 - 2022-04-27
       connections could cause problems when we lose connectivity and try
       to reconnect. Fixes bug 40499; bugfix on 0.3.3.4-alpha.
 
-  o Major bugfixes (onion service, congestion control):
-    - Fix the onion service upload case where the congestion control
-      parameters were not added to the right object. Fixes bug 40586;
-      bugfix on 0.4.7.4-alpha.
-
   o Major bugfixes (relay, DNS):
     - Lower the DNS timeout from 3 attempts at 5 seconds each to 2
       attempts at 1 seconds each. Two new consensus parameters were
@@ -2668,9 +2657,6 @@ Changes in version 0.4.7.7 - 2022-04-27
       parameters. Fixes bug 40491; bugfix on 0.4.6.1-alpha.
 
   o Major bugfixes (relay, overload):
-    - Do not trigger a general overload on DNS timeout. Even after
-      fixing 40527, some code remained that triggered the overload.
-      Fixes bug 40564; bugfix on 0.4.7.1-alpha.
     - Change the MetricsPort DNS "timeout" label to be "tor_timeout" in
       order to indicate that this was a DNS timeout from tor perspective
       and not the DNS server itself.
@@ -2815,8 +2801,6 @@ Changes in version 0.4.7.7 - 2022-04-27
       previously, our logic was reversed. This has no other effect than
       to change whether we suppress deprecated API warnings. Fixes bug
       40429; bugfix on 0.3.5.13.
-    - Resume being able to build on old / esoteric gcc versions. Fixes
-      bug 40550; bugfix on 0.4.7.1-alpha.
 
   o Minor bugfixes (compiler warnings):
     - Fix couple compiler warnings on latest Ubuntu Jammy. Fixes bug
@@ -2885,12 +2869,6 @@ Changes in version 0.4.7.7 - 2022-04-27
       the Prometheus rules of unique labels. Fixes bug 40581; bugfix
       on 0.4.5.1-alpha.
 
-  o Minor bugfixes (onion service congestion control):
-    - Avoid a non-fatal assertion failure in the case where we fail to
-      set up congestion control on a rendezvous circuit. This could
-      happen naturally if a cache entry expired at an unexpected time.
-      Fixes bug 40576; bugfix on 0.4.7.4-alpha.
-
   o Minor bugfixes (onion service):
     - Do not flag an HSDir as non-running in case the descriptor upload
       or fetch fails. An onion service closes pending directory
@@ -2933,12 +2911,6 @@ Changes in version 0.4.7.7 - 2022-04-27
       DirPorts to be IPv4, but our configuration parser allowed them to
       be IPv6-only, which led to an assertion failure. Fixes bug 40494;
       bugfix on 0.4.5.1-alpha.
-
-  o Minor bugfixes (relay, overload):
-    - Decide whether to signal overload based on a fraction and
-      assessment period of ntor handshake drops. Previously, a single
-      drop could trigger an overload state, which caused many false
-      positives. Fixes bug 40560; bugfix on 0.4.7.1-alpha.
 
   o Minor bugfixes (sandbox):
     - Fix the sandbox on i386 by modifying it to allow the
