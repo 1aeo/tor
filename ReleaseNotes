@@ -1774,23 +1774,6 @@ Changes in version 0.4.8.4 - 2023-08-23
       consensus at a different address, they will direct queries to this new
       address. Implements ticket 40705.
 
-  o Major bugfixes (conflux):
-    - Fix a relay-side crash caused by side effects of the fix for bug
-      40827. Reverts part of that fix that caused the crash and adds additional
-      log messages to help find the root cause. Fixes bug 40834; bugfix on
-      0.4.8.3-rc.
-
-  o Major bugfixes (conflux):
-    - Fix a relay-side assert crash caused by attempts to use a conflux circuit
-      between circuit close and free, such that no legs were on the conflux
-      set. Fixed by nulling out the stream's circuit back- pointer when the
-      last leg is removed. Additional checks and log messages have been added
-      to detect other cases. Fixes bug 40827; bugfix on 0.4.8.1-alpha.
-
-  o Major bugfixes (proof of work, onion service, hashx):
-    - Fix a very rare buffer overflow in hashx, specific to the dynamic
-      compiler on aarch64 platforms. Fixes bug 40833; bugfix on 0.4.8.2-alpha.
-
   o Major bugfixes (vanguards):
     - Rotate to a new L2 vanguard whenever an existing one loses the Stable or
       Fast flag. Previously, we would leave these relays in the L2 vanguard
@@ -1905,10 +1888,6 @@ Changes in version 0.4.8.4 - 2023-08-23
     - Fix compiler warnings in equix and hashx when building with clang.
       Closes ticket 40800.
 
-  o Minor bugfix (FreeBSD, compilation):
-    - Fix compilation issue on FreeBSD by properly importing
-      sys/param.h. Fixes bug 40825; bugfix on 0.4.8.1-alpha.
-
   o Minor bugfixes (compression):
     - Right after compression/decompression work is done, check for
       errors. Before this, we would consider compression bomb before
@@ -1933,31 +1912,6 @@ Changes in version 0.4.8.4 - 2023-08-23
       40566; bugfix on 0.4.7.4-alpha.
     - Update default congestion control parameters to match consensus.
       Fixes bug 40709; bugfix on 0.4.7.4-alpha.
-
-  o Minor bugfixes (compilation):
-    - Fix "initializer is not a constant" compilation error that
-      manifests itself on gcc versions < 8.1 and MSVC. Fixes bug 40773;
-      bugfix on 0.4.8.1-alpha
-
-  o Minor bugfixes (conflux):
-    - Count leg launch attempts prior to attempting to launch them. This
-      avoids infinite launch attempts due to internal circuit building
-      failures. Additionally, double-check that we have enough exits in
-      our consensus overall, before attempting to launch conflux sets.
-      Fixes bug 40811; bugfix on 0.4.8.1-alpha.
-    - Fix a case where we were resuming reading on edge connections that
-      were already marked for close. Fixes bug 40801; bugfix
-      on 0.4.8.1-alpha.
-    - Fix stream attachment order when creating conflux circuits, so
-      that stream attachment happens after finishing the full link
-      handshake, rather than upon set finalization. Fixes bug 40801;
-      bugfix on 0.4.8.1-alpha.
-    - Handle legs being closed or destroyed before computing an RTT
-      (resulting in warns about too many legs). Fixes bug 40810; bugfix
-      on 0.4.8.1-alpha.
-    - Remove a "BUG" warning from conflux_pick_first_leg that can be
-      triggered by broken or malicious clients. Fixes bug 40801; bugfix
-      on 0.4.8.1-alpha.
 
   o Minor bugfixes (KIST):
     - Prevent KISTSchedRunInterval from having values of 0 or 1, neither
