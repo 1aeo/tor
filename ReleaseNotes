@@ -1104,10 +1104,6 @@ Changes in version 0.4.9.5 - 2026-02-12
       hidden services with TestingTorNetwork enabled. Fixes bug 40922;
       bugfix on 0.3.2.1-alpha.
 
-  o Minor bugfixes (relay):
-    - Refuse to overwrite an existing *.secret_family_key when running
-      tor --keygen-family. Fixes bug 41184; bugfix on 0.4.9.1-alpha.
-
   o New system requirements:
     - When built with LibreSSL, Tor now requires LibreSSL 3.7 or later.
       Part of ticket 41059.
