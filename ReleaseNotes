@@ -1104,10 +1104,6 @@ Changes in version 0.4.9.5 - 2026-02-12
       hidden services with TestingTorNetwork enabled. Fixes bug 40922;
       bugfix on 0.3.2.1-alpha.
 
-  o Minor bugfixes (relay):
-    - Refuse to overwrite an existing *.secret_family_key when running
-      tor --keygen-family. Fixes bug 41184; bugfix on 0.4.9.1-alpha.
-
   o New system requirements:
     - When built with LibreSSL, Tor now requires LibreSSL 3.7 or later.
       Part of ticket 41059.
@@ -1774,23 +1770,6 @@ Changes in version 0.4.8.4 - 2023-08-23
       consensus at a different address, they will direct queries to this new
       address. Implements ticket 40705.
 
-  o Major bugfixes (conflux):
-    - Fix a relay-side crash caused by side effects of the fix for bug
-      40827. Reverts part of that fix that caused the crash and adds additional
-      log messages to help find the root cause. Fixes bug 40834; bugfix on
-      0.4.8.3-rc.
-
-  o Major bugfixes (conflux):
-    - Fix a relay-side assert crash caused by attempts to use a conflux circuit
-      between circuit close and free, such that no legs were on the conflux
-      set. Fixed by nulling out the stream's circuit back- pointer when the
-      last leg is removed. Additional checks and log messages have been added
-      to detect other cases. Fixes bug 40827; bugfix on 0.4.8.1-alpha.
-
-  o Major bugfixes (proof of work, onion service, hashx):
-    - Fix a very rare buffer overflow in hashx, specific to the dynamic
-      compiler on aarch64 platforms. Fixes bug 40833; bugfix on 0.4.8.2-alpha.
-
   o Major bugfixes (vanguards):
     - Rotate to a new L2 vanguard whenever an existing one loses the Stable or
       Fast flag. Previously, we would leave these relays in the L2 vanguard
@@ -1905,10 +1884,6 @@ Changes in version 0.4.8.4 - 2023-08-23
     - Fix compiler warnings in equix and hashx when building with clang.
       Closes ticket 40800.
 
-  o Minor bugfix (FreeBSD, compilation):
-    - Fix compilation issue on FreeBSD by properly importing
-      sys/param.h. Fixes bug 40825; bugfix on 0.4.8.1-alpha.
-
   o Minor bugfixes (compression):
     - Right after compression/decompression work is done, check for
       errors. Before this, we would consider compression bomb before
@@ -1933,31 +1908,6 @@ Changes in version 0.4.8.4 - 2023-08-23
       40566; bugfix on 0.4.7.4-alpha.
     - Update default congestion control parameters to match consensus.
       Fixes bug 40709; bugfix on 0.4.7.4-alpha.
-
-  o Minor bugfixes (compilation):
-    - Fix "initializer is not a constant" compilation error that
-      manifests itself on gcc versions < 8.1 and MSVC. Fixes bug 40773;
-      bugfix on 0.4.8.1-alpha
-
-  o Minor bugfixes (conflux):
-    - Count leg launch attempts prior to attempting to launch them. This
-      avoids infinite launch attempts due to internal circuit building
-      failures. Additionally, double-check that we have enough exits in
-      our consensus overall, before attempting to launch conflux sets.
-      Fixes bug 40811; bugfix on 0.4.8.1-alpha.
-    - Fix a case where we were resuming reading on edge connections that
-      were already marked for close. Fixes bug 40801; bugfix
-      on 0.4.8.1-alpha.
-    - Fix stream attachment order when creating conflux circuits, so
-      that stream attachment happens after finishing the full link
-      handshake, rather than upon set finalization. Fixes bug 40801;
-      bugfix on 0.4.8.1-alpha.
-    - Handle legs being closed or destroyed before computing an RTT
-      (resulting in warns about too many legs). Fixes bug 40810; bugfix
-      on 0.4.8.1-alpha.
-    - Remove a "BUG" warning from conflux_pick_first_leg that can be
-      triggered by broken or malicious clients. Fixes bug 40801; bugfix
-      on 0.4.8.1-alpha.
 
   o Minor bugfixes (KIST):
     - Prevent KISTSchedRunInterval from having values of 0 or 1, neither
@@ -2623,12 +2573,6 @@ Changes in version 0.4.7.7 - 2022-04-27
       addon (https://github.com/mikeperry-tor/vanguards). Closes ticket
       40363; implements proposal 333.
 
-  o Major bugfix (relay, metrics):
-    - On the MetricsPort, the DNS error statistics are not reported by
-      record type ("record=...") anymore due to a libevent bug
-      (https://github.com/libevent/libevent/issues/1219). Fixes bug
-      40490; bugfix on 0.4.7.1-alpha.
-
   o Major bugfixes (bridges):
     - Make Tor work reliably again when you have multiple bridges
       configured and one or more of them are unreachable. The problem
@@ -2647,11 +2591,6 @@ Changes in version 0.4.7.7 - 2022-04-27
       connections could cause problems when we lose connectivity and try
       to reconnect. Fixes bug 40499; bugfix on 0.3.3.4-alpha.
 
-  o Major bugfixes (onion service, congestion control):
-    - Fix the onion service upload case where the congestion control
-      parameters were not added to the right object. Fixes bug 40586;
-      bugfix on 0.4.7.4-alpha.
-
   o Major bugfixes (relay, DNS):
     - Lower the DNS timeout from 3 attempts at 5 seconds each to 2
       attempts at 1 seconds each. Two new consensus parameters were
@@ -2668,9 +2607,6 @@ Changes in version 0.4.7.7 - 2022-04-27
       parameters. Fixes bug 40491; bugfix on 0.4.6.1-alpha.
 
   o Major bugfixes (relay, overload):
-    - Do not trigger a general overload on DNS timeout. Even after
-      fixing 40527, some code remained that triggered the overload.
-      Fixes bug 40564; bugfix on 0.4.7.1-alpha.
     - Change the MetricsPort DNS "timeout" label to be "tor_timeout" in
       order to indicate that this was a DNS timeout from tor perspective
       and not the DNS server itself.
@@ -2815,8 +2751,6 @@ Changes in version 0.4.7.7 - 2022-04-27
       previously, our logic was reversed. This has no other effect than
       to change whether we suppress deprecated API warnings. Fixes bug
       40429; bugfix on 0.3.5.13.
-    - Resume being able to build on old / esoteric gcc versions. Fixes
-      bug 40550; bugfix on 0.4.7.1-alpha.
 
   o Minor bugfixes (compiler warnings):
     - Fix couple compiler warnings on latest Ubuntu Jammy. Fixes bug
@@ -2885,12 +2819,6 @@ Changes in version 0.4.7.7 - 2022-04-27
       the Prometheus rules of unique labels. Fixes bug 40581; bugfix
       on 0.4.5.1-alpha.
 
-  o Minor bugfixes (onion service congestion control):
-    - Avoid a non-fatal assertion failure in the case where we fail to
-      set up congestion control on a rendezvous circuit. This could
-      happen naturally if a cache entry expired at an unexpected time.
-      Fixes bug 40576; bugfix on 0.4.7.4-alpha.
-
   o Minor bugfixes (onion service):
     - Do not flag an HSDir as non-running in case the descriptor upload
       or fetch fails. An onion service closes pending directory
@@ -2933,12 +2861,6 @@ Changes in version 0.4.7.7 - 2022-04-27
       DirPorts to be IPv4, but our configuration parser allowed them to
       be IPv6-only, which led to an assertion failure. Fixes bug 40494;
       bugfix on 0.4.5.1-alpha.
-
-  o Minor bugfixes (relay, overload):
-    - Decide whether to signal overload based on a fraction and
-      assessment period of ntor handshake drops. Previously, a single
-      drop could trigger an overload state, which caused many false
-      positives. Fixes bug 40560; bugfix on 0.4.7.1-alpha.
 
   o Minor bugfixes (sandbox):
     - Fix the sandbox on i386 by modifying it to allow the
